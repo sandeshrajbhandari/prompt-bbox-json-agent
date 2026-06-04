@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prompt BBox JSON Agent</title>
+    <title>Ideogram Reference Caption Preview</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -12,40 +12,10 @@
         <div class="brand">
           <span class="mark"></span>
           <div>
-            <h1>Prompt BBox</h1>
-            <p>Vision layout parser</p>
+            <h1>Ideogram Caption</h1>
+            <p>Reference layout preview</p>
           </div>
         </div>
-
-        <section class="panel">
-          <label class="field">
-            <span>Gemini API key</span>
-            <div class="key-row">
-              <input id="apiKey" type="password" autocomplete="off" placeholder="Paste key" />
-              <button id="toggleKey" class="icon-button" type="button" aria-label="Show API key" title="Show API key">
-                <span>◐</span>
-              </button>
-            </div>
-          </label>
-
-          <label class="field">
-            <span>Model</span>
-            <input id="modelId" type="text" value="gemma-4-26b-a4b-it" />
-          </label>
-
-          <label class="field">
-            <span>Thinking</span>
-            <select id="thinkingLevel">
-              <option value="MINIMAL">Minimal</option>
-              <option value="LOW">Low</option>
-              <option value="MEDIUM">Medium</option>
-              <option value="HIGH">High</option>
-            </select>
-          </label>
-
-          <button id="runButton" class="primary" type="button">Generate Boxes + Prompt</button>
-          <p id="status" class="status">Ready.</p>
-        </section>
 
         <section class="panel">
           <div class="section-title">
@@ -56,41 +26,143 @@
 
         <section class="panel">
           <div class="section-title">
-            <h2>Recent</h2>
-            <button id="clearRecent" class="text-button" type="button">Clear</button>
+            <h2>Load Files</h2>
           </div>
-          <div id="recentList" class="recent-list"></div>
+          <label class="file-action">
+            <span>Reference image</span>
+            <input id="imageInput" type="file" accept="image/*" />
+          </label>
+          <label class="file-action">
+            <span>Ideogram JSON</span>
+            <input id="jsonInput" type="file" accept="application/json,.json" />
+          </label>
+          <button id="pasteJson" class="secondary" type="button">Paste JSON</button>
+          <p id="status" class="status">Ready.</p>
+        </section>
+
+        <section class="panel meta-panel">
+          <div class="section-title">
+            <h2>Caption</h2>
+          </div>
+          <dl>
+            <dt>Format</dt>
+            <dd id="aspectRatio">-</dd>
+            <dt>Elements</dt>
+            <dd id="elementCount">0</dd>
+          </dl>
         </section>
       </aside>
 
       <section class="workspace">
-        <div id="dropZone" class="drop-zone" tabindex="0">
-          <input id="fileInput" type="file" accept="image/*" hidden />
-          <div class="drop-copy">
-            <strong>Drop, paste, upload, or choose an example</strong>
-            <span>Images are processed in your browser, then sent directly to Gemini.</span>
+        <div class="mode-tabs" aria-label="Workspace mode">
+          <button class="mode-tab active" type="button" data-mode="preview">Preview</button>
+          <button class="mode-tab" type="button" data-mode="edit">Edit Mode</button>
+        </div>
+
+        <div id="previewMode" class="mode-panel active">
+          <div class="stage-wrap">
+            <div id="stage" class="stage">
+              <img id="previewImage" alt="Reference design" />
+              <canvas id="bboxCanvas"></canvas>
+            </div>
           </div>
-          <button id="pickFile" type="button">Upload Image</button>
-        </div>
 
-        <div class="stage-wrap">
-          <div id="stage" class="stage">
-            <img id="previewImage" alt="Selected design" />
-            <canvas id="bboxCanvas"></canvas>
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="caption">Caption</button>
+            <button class="tab" type="button" data-tab="background">Background</button>
+            <button class="tab" type="button" data-tab="elements">Elements</button>
+            <button class="tab" type="button" data-tab="json">JSON</button>
+            <button id="copyJsonPreview" class="copy-button" type="button">Copy Prompt JSON</button>
           </div>
+
+          <section class="output-panel">
+            <pre id="captionOutput" class="tab-panel active"></pre>
+            <pre id="backgroundOutput" class="tab-panel"></pre>
+            <pre id="elementsOutput" class="tab-panel"></pre>
+            <pre id="jsonOutput" class="tab-panel"></pre>
+          </section>
         </div>
 
-        <div class="tabs">
-          <button class="tab active" type="button" data-tab="prompt">Prompt</button>
-          <button class="tab" type="button" data-tab="json">JSON</button>
-          <button class="tab" type="button" data-tab="raw">Raw</button>
-        </div>
+        <div id="editMode" class="mode-panel edit-mode">
+          <div class="edit-canvas-wrap">
+            <canvas id="editCanvas"></canvas>
+          </div>
 
-        <section class="output-panel">
-          <pre id="promptOutput" class="tab-panel active"></pre>
-          <pre id="jsonOutput" class="tab-panel"></pre>
-          <pre id="rawOutput" class="tab-panel"></pre>
-        </section>
+          <aside class="layer-sidebar">
+            <section class="panel">
+              <div class="section-title">
+                <h2>Layers</h2>
+              </div>
+              <div id="layerList" class="layer-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <h2>Transform</h2>
+              </div>
+              <label class="toggle-row">
+                <input id="lockAspect" type="checkbox" checked />
+                <span>Lock aspect ratio</span>
+              </label>
+              <div class="edit-grid">
+                <label class="edit-field">
+                  <span>Y1</span>
+                  <input id="bboxY1" type="number" min="0" max="1000" step="1" />
+                </label>
+                <label class="edit-field">
+                  <span>X1</span>
+                  <input id="bboxX1" type="number" min="0" max="1000" step="1" />
+                </label>
+                <label class="edit-field">
+                  <span>Y2</span>
+                  <input id="bboxY2" type="number" min="0" max="1000" step="1" />
+                </label>
+                <label class="edit-field">
+                  <span>X2</span>
+                  <input id="bboxX2" type="number" min="0" max="1000" step="1" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <h2>Canvas</h2>
+              </div>
+              <label class="edit-field">
+                <span>Reference opacity</span>
+                <input id="imageOpacity" type="range" min="0" max="1" step="0.05" value="0.25" />
+              </label>
+              <label class="edit-field">
+                <span>Aspect ratio</span>
+                <select id="canvasAspect">
+                  <option value="auto">Reference</option>
+                  <option value="1:1">1:1</option>
+                  <option value="4:5">4:5</option>
+                  <option value="2:3">2:3</option>
+                  <option value="3:4">3:4</option>
+                  <option value="9:16">9:16</option>
+                  <option value="16:9">16:9</option>
+                </select>
+              </label>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <h2>Prompt</h2>
+                <button id="copyJsonEdit" class="text-button" type="button">Copy JSON</button>
+              </div>
+              <label class="edit-field">
+                <span>Text</span>
+                <textarea id="elementText" rows="3"></textarea>
+              </label>
+              <label class="edit-field">
+                <span>Description</span>
+                <textarea id="elementDesc" rows="5"></textarea>
+              </label>
+              <pre id="editSummary" class="edit-summary"></pre>
+            </section>
+          </aside>
+        </div>
       </section>
     </main>
 

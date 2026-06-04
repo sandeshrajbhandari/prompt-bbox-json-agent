@@ -4,3 +4,8 @@ __pycache__/
 .env
 .env.*
 node_modules/
+local-model-test-*
+gemma-*
+qwen-*
+*-ideogram-direct-raw.txt
+*-ideogram-direct-overlay.jpg

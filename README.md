@@ -100,3 +100,38 @@ Render an overlay to inspect the generated coordinates:
 python3 draw_bboxes.py mango-sago-poster-design.webp mango-sago-bboxes.json \
   --out mango-sago-overlay.jpg
 ```
+
+## Ideogram Caption Generation
+
+Generate the final official Ideogram caption JSON directly from a reference image with Google GenAI:
+
+```bash
+python3 generate_ideogram_caption_direct.py cat-poster.webp \
+  --model gemma-4-26b-a4b-it \
+  --thinking-level minimal \
+  --out cat-poster-ideogram-caption.json \
+  --raw-out cat-poster-ideogram-raw.txt \
+  --minified
+```
+
+This is the primary workflow. It asks the model to inspect the image and directly emit the final
+Ideogram JSON with `[y1, x1, y2, x2]` bboxes.
+
+`generate_ideogram_caption.py` is only a legacy/debug helper for converting old bbox JSON into the
+Ideogram shape. Prefer the direct script for real prompt generation because it can write richer
+`high_level_description`, `background`, text, and element descriptions from the reference image.
+
+Prompt history is kept for comparison:
+
+- `prompts/ideogram_reference_caption.small.md` is the first smaller reference-caption prompt.
+- `prompts/ideogram_reference_caption.verbose_oversegmenting.md` is the richer version that produced overly detailed bbox segmentation.
+- `prompts/ideogram_reference_caption.md` is the current tuned prompt, with stronger descriptions and anti-oversegmentation rules.
+
+See `PROGRESS.md` for a chronological implementation and testing log.
+
+The live `index.html` preview now expects official Ideogram caption JSON only. The previous bbox-only
+HTML app is backed up in `legacy-html-bbox-ui/`.
+
+The preview includes a master Edit Mode. Select an element, drag its layer on the canvas, or resize
+it from the square handles. The layer sidebar, bbox fields, element text/description, Elements tab,
+and JSON tab update live using Ideogram `[y1, x1, y2, x2]` coordinates.
