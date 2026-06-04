@@ -48,18 +48,30 @@ This log records the main implementation and evaluation steps in chronological o
 ## 5. Prompt Iterations
 
 - Created a small initial prompt focused on basic reference-to-Ideogram conversion.
+- Issue: the first direct Ideogram responses were technically valid but too shallow for reference-image reconstruction.
+  - `high_level_description` often collapsed to one plain sentence, such as only naming the artifact.
+  - `compositional_deconstruction.background` often became a generic layout summary instead of describing the canvas, color field, visual hierarchy, spacing, major decorative systems, and overall design context.
+  - This made the JSON pass schema checks while still being weak as a generation prompt.
+  - Fixed by adding explicit "bad vs good" examples, asking for reconstruction-grade descriptions, and emphasizing very descriptive high-level and background fields.
 - Expanded it with richer Ideogram prompt discipline:
   - stronger high-level description;
   - richer background descriptions;
   - exhaustive text preservation;
   - specificity/no-hedging rules;
   - optional style description.
-- This verbose version over-segmented the Mango poster into too many small elements.
+- Issue: the richer prompt swung too far in the other direction and over-segmented the Mango poster into too many small elements.
+  - It treated the image like an object-detection task.
+  - Decorative marks, tiny accents, adjacent text fragments, and parts of product clusters were split into separate bboxes.
+  - This made the canvas harder to edit and produced noisier reference prompts.
 - Added explicit anti-oversegmentation rules:
   - target roughly 6-12 useful design/layout regions;
   - group product clusters;
   - group logical text blocks;
   - treat the task as reconstruction, not object detection.
+- Kept the current tuned prompt between those extremes:
+  - richer than the first small prompt;
+  - less granular than the over-segmenting verbose prompt;
+  - focused on useful design regions that a generator or editor can act on.
 - Stored prompt variants:
   - `prompts/ideogram_reference_caption.small.md`
   - `prompts/ideogram_reference_caption.verbose_oversegmenting.md`
