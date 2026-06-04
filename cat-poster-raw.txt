@@ -1,0 +1,102 @@
+{
+  "image_summary": "A movie poster for the film 'Flow' featuring a black cat illustration and various film credits and awards.",
+  "coordinate_space": "normalized_0_1000",
+  "elements": [
+    {
+      "id": 1,
+      "type": "text",
+      "label": "review quote 1",
+      "text": "\"BRIMMING WITH SENTIMENT BUT NOT SENTIMENTALITY\" INDIWIRE",
+      "bbox": [167, 87, 481, 130],
+      "notes": "Review quote at the top left"
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "label": "review quote 2",
+      "text": "\"OPEN, ALIVE, ELEMENTAL\" THE TELEGRAPH",
+      "bbox": [201, 154, 451, 182],
+      "notes": "Review quote below the first"
+    },
+    {
+      "id": 3,
+      "type": "logo",
+      "label": "cannes logo",
+      "text": "FESTIVAL DE CANNES UN CERTAIN REGARD 2024 OFFICIAL SELECTION",
+      "bbox": [22, 267, 141, 316],
+      "notes": "Cannes film festival official selection logo"
+    },
+    {
+      "id": 4,
+      "type": "logo",
+      "label": "tiff logo",
+      "text": "OFFICIAL SELECTION tiff TORONTO INTERNATIONAL FILM FESTIVAL 2024",
+      "bbox": [33, 331, 136, 386],
+      "notes": "TIFF logo"
+    },
+    {
+      "id": 5,
+      "type": "logo",
+      "label": "annecy logo",
+      "text": "OFFICIAL SELECTION ANNECY COMPETITION",
+      "bbox": [27, 403, 141, 438],
+      "notes": "Annecy competition logo"
+    },
+    {
+      "id": 6,
+      "type": "text",
+      "label": "director credit",
+      "text": "A FILM BY GINTS ZILBALODIS",
+      "bbox": [212, 426, 435, 486],
+      "notes": "Director attribution"
+    },
+    {
+      "id": 7,
+      "type": "text",
+      "label": "main title",
+      "text": "Flow",
+      "bbox": [106, 501, 501, 610],
+      "notes": "Stylized large movie title"
+    },
+    {
+      "id": 8,
+      "type": "text",
+      "label": "production credits",
+      "text": "DREAM WELL STUDIO PRESENTS IN CO-PRODUCTION WITH SACREBLEU PRODUCTIONS AND TAKE FIVE A FILM BY GINTS ZILBALODIS MATISS KAZA DIRECTOR OF ANIMATION LÉO SILLY PÉLISSIER SOUND DESIGN BY GURWAL COÏC-GALLAS MUSIC BY GINTS ZILBALODIS RIHARDS ZALUPE RE-RECORDING MIXER PHILIPPE CHARBONNEL ART DIRECTION, CINEMATOGRAPHY AND EDITING BY GINTS ZILBALODIS PRODUCED BY MATISS KAZA GINTS ZILBALODIS RON DYENS GREGORY ZALCMAN",
+      "bbox": [692, 17, 965, 322],
+      "notes": "Dense block of production credits at the top right"
+    },
+    {
+      "id": 9,
+      "type": "logo",
+      "label": "partner logos",
+      "text": null,
+      "bbox": [738, 332, 913, 351],
+      "notes": "Row of small production partner logos"
+    },
+    {
+      "id": 10,
+      "type": "text",
+      "label": "detailed production credits",
+      "text": "DIRECTED BY GINTS ZILBALODIS IN CO-PRODUCTION WITH ARTE FRANCE CINEMA RTBF (BELGIAN TV) WITH THE SUPPORT OF CANAL+ CINÉ+ WITH THE INVOLVEMENT OF ARTE FRANCE WITH THE SUPPORT OF EURIMAGES WITH THE SUPPORT OF THE PROVENCE ALPES-CÔTE D'AZUR REGION IN PARTNERSHIP WITH CNC WITH THE SUPPORT OF NATIONAL CENTER FOR CINEMA AND ANIMATED IMAGE IN ASSOCIATION WITH INDEFILMS 12 / LA BANQUE POSTALE IMAGE 17 / CINEMAGE 1 WITH THE SUPPORT OF THE TAX SHELTER OF THE BELGIAN FEDERAL GOVERNMENT WITH THE SUPPORT OF THE NATIONAL FILM CENTRE OF LATVIA LATVIAN STATE CULTURE CAPITAL FUND AND LATVIAN TELEVISION INTERNATIONAL SALES CHARADES",
+      "bbox": [685, 361, 965, 507],
+      "notes": "Long block of detailed co-production and support text"
+    },
+    {
+      "id": 11,
+      "type": "badge",
+      "label": "golden globe award",
+      "text": "GOLDEN GLOBE WINNER BEST ANIMATED FEATURE FILM",
+      "bbox": [737, 527, 929, 637],
+      "notes": "Golden Globe winner award badge"
+    },
+    {
+      "id": 12,
+      "type": "object",
+      "label": "cat illustration",
+      "text": null,
+      "bbox": [3, 623, 1000, 965],
+      "notes": "Large black cat illustration lying down"
+    }
+  ]
+}

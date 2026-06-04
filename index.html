@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt BBox JSON Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <h1>Prompt BBox</h1>
+            <p>Vision layout parser</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <label class="field">
+            <span>Gemini API key</span>
+            <div class="key-row">
+              <input id="apiKey" type="password" autocomplete="off" placeholder="Paste key" />
+              <button id="toggleKey" class="icon-button" type="button" aria-label="Show API key" title="Show API key">
+                <span>◐</span>
+              </button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Model</span>
+            <input id="modelId" type="text" value="gemma-4-26b-a4b-it" />
+          </label>
+
+          <label class="field">
+            <span>Thinking</span>
+            <select id="thinkingLevel">
+              <option value="MINIMAL">Minimal</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </label>
+
+          <button id="runButton" class="primary" type="button">Generate Boxes + Prompt</button>
+          <p id="status" class="status">Ready.</p>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <h2>Examples</h2>
+          </div>
+          <div id="examples" class="example-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <h2>Recent</h2>
+            <button id="clearRecent" class="text-button" type="button">Clear</button>
+          </div>
+          <div id="recentList" class="recent-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div id="dropZone" class="drop-zone" tabindex="0">
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <div class="drop-copy">
+            <strong>Drop, paste, upload, or choose an example</strong>
+            <span>Images are processed in your browser, then sent directly to Gemini.</span>
+          </div>
+          <button id="pickFile" type="button">Upload Image</button>
+        </div>
+
+        <div class="stage-wrap">
+          <div id="stage" class="stage">
+            <img id="previewImage" alt="Selected design" />
+            <canvas id="bboxCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" type="button" data-tab="prompt">Prompt</button>
+          <button class="tab" type="button" data-tab="json">JSON</button>
+          <button class="tab" type="button" data-tab="raw">Raw</button>
+        </div>
+
+        <section class="output-panel">
+          <pre id="promptOutput" class="tab-panel active"></pre>
+          <pre id="jsonOutput" class="tab-panel"></pre>
+          <pre id="rawOutput" class="tab-panel"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

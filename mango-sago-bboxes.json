@@ -1,0 +1,123 @@
+{
+  "image_summary": "An event flyer for a 'Mango Sago Social' team tasting event.",
+  "coordinate_space": "normalized_0_1000",
+  "elements": [
+    {
+      "id": 1,
+      "type": "text",
+      "label": "main title",
+      "text": "MANGO SAGO SOCIAL",
+      "bbox": [
+        260,
+        36,
+        721,
+        432
+      ],
+      "notes": "Large, bold, reddish-brown typography"
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "label": "event subtitle",
+      "text": "TEAM TASTING EVENT",
+      "bbox": [
+        257,
+        478,
+        724,
+        517
+      ],
+      "notes": "White text inside an orange banner"
+    },
+    {
+      "id": 3,
+      "type": "background_shape",
+      "label": "event banner",
+      "text": null,
+      "bbox": [
+        206,
+        457,
+        785,
+        542
+      ],
+      "notes": "Orange ribbon-like shape"
+    },
+    {
+      "id": 4,
+      "type": "text",
+      "label": "event details",
+      "text": "FRIDAY · JULY UL 18 · 4–6 PM THE PANTRY · 5TH FLOOR LOUNGE",
+      "bbox": [
+        158,
+        572,
+        838,
+        695
+      ],
+      "notes": "White text on two orange ribbons"
+    },
+    {
+      "id": 5,
+      "type": "object",
+      "label": "product image",
+      "text": null,
+      "bbox": [
+        347,
+        517,
+        659,
+        858
+      ],
+      "notes": "Glass of mango sago, sliced mango, and whole mango"
+    },
+    {
+      "id": 6,
+      "type": "text",
+      "label": "tagline",
+      "text": ">Bring your appetite – pearls included<",
+      "bbox": [
+        194,
+        855,
+        801,
+        907
+      ],
+      "notes": "Cursive style text"
+    },
+    {
+      "id": 7,
+      "type": "text",
+      "label": "host credits",
+      "text": ">HOSTED BY THE PEOPLE TEAM<",
+      "bbox": [
+        223,
+        926,
+        657,
+        956
+      ],
+      "notes": "Small white text"
+    },
+    {
+      "id": 8,
+      "type": "badge",
+      "label": "rsvp button",
+      "text": ">RSVP BY JULY 15<",
+      "bbox": [
+        667,
+        907,
+        975,
+        967
+      ],
+      "notes": "Orange button with white text"
+    },
+    {
+      "id": 9,
+      "type": "decoration",
+      "label": "confetti",
+      "text": null,
+      "bbox": [
+        139,
+        36,
+        870,
+        821
+      ],
+      "notes": "Scattered colorful confetti and squiggles"
+    }
+  ]
+}

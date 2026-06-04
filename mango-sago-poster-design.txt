@@ -1,0 +1,56 @@
+{
+  "high_level_description": "A retro-style square 1:1 poster for a \"Mango Sago Social\" team tasting event, featuring bold red typography on a salmon pink background with illustrations of a tall glass of mango sago dessert, fresh mangoes, and scattered sago pearls, composed for a square format.",
+  "compositional_deconstruction": {
+    "background": "Solid salmon-pink background with scattered decorative elements including small yellow and white confetti-like shapes and thin wavy lines. A stylized sunburst effect radiates from behind the central glass dessert.",
+    "elements": [
+      {
+        "type": "text",
+        "bbox": [70, 270, 470, 730],
+        "text": "MANGO\nSAGO\nSOCIAL",
+        "desc": "Large, bold, blocky sans-serif text in a deep reddish-orange color. The words are stacked vertically in the upper half of the poster. The letters have a slightly distressed or textured appearance."
+      },
+      {
+        "type": "text",
+        "bbox": [490, 210, 565, 790],
+        "text": "TEAM TASTING EVENT",
+        "desc": "Medium-sized sans-serif text in white, centered within a horizontal reddish-orange banner ribbon located below the main title."
+      },
+      {
+        "type": "text",
+        "bbox": [580, 170, 700, 830],
+        "text": "FRIDAY · JULY 18 · 4–6 PM\nTHE PANTRY · 5TH FLOOR LOUNGE",
+        "desc": "Small sans-serif text in white. The first line is on a horizontal reddish-orange banner ribbon. The second line is directly below it on the same color background."
+      },
+      {
+        "type": "obj",
+        "desc": "A tall glass filled with an orange-colored beverage containing numerous small translucent spheres (sago pearls). The drink is topped with whipped cream and diced mango pieces. A whole mango sits to the right of the glass."
+      },
+      {
+        "type": "obj",
+        "desc": "A halved peach or nectarine lying on its side at the bottom left foreground, showing its pit and juicy interior."
+      },
+      {
+        "type": "obj",
+        "desc": ">~25 small translucent sago pearls scattered around the base of the glass dessert and near the halved fruit."
+      },
+      {
+        "type": "text",
+        "bbox": [905, 680, 965, 965],
+        "text": ">RSVP BY JULY 15<",
+        "desc": ">Small sans-serif text in white within a rounded rectangular button shape with a dark reddish-brown border located at the bottom right corner."
+      },
+      {
+        "type": "text",
+        "bbox": [855, 200, 905, 800],
+        "text": ">Bring your appetite – pearls included<",
+        "desc": ">Small cursive script text in dark reddish-brown at the bottom center of the poster."
+      },
+      {
+        "type": "text",
+        "bbox": [915, 230, 960, 660],
+        "text": ">HOSTED BY THE PEOPLE TEAM<",
+        "desc": ">Small all-caps sans-serif text in white at the very bottom center of the poster."
+      }
+    ]
+  }
+}
